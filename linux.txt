@@ -38,13 +38,37 @@ rmkdir   ----    removes the directory or folder
 
 
 touch    ----    creates empty files
-cat      ----    dispays the file contents
-vi       ----    edits the file
-cp a b   ----    copy the data from a to b
-mv a b   ----    move file from a to b or rename it a to b
-rm a     ----    delete 'a' file
-rm -r    ----    deleting a file in recurrsively
-rm -rf   ----    forcefully deleting
+cat > mango.txt              # type 2 lines, Enter, Ctrl + D
+cat mango.txt                # show contents
+cat >> mango.txt             # add a line, Enter, Ctrl + D
+vi mango.txt                 # press i, type, Esc, :wq
+cp mango.txt tiger.txt       # copy
+mv tiger.txt rocket.txt      # rename
+seq 1 30 > river.txt         # create a file with 30 lines
+head river.txt               # first 10 lines
+tail river.txt               # last 10 lines
+head -n 3 river.txt          # first 3 lines
+rm rocket.txt                # delete a file
+mkdir -p planet/moon         # create folders inside a folder
+rm -r planet                 # delete folder and contents
+mkdir candy
+rm -rf candy                 # delete without asking
+
+Create falcon.log with numbers 1 to 50.
+Show only the last 5 lines.
+Copy it to pepper.log.
+Rename pepper.log to cloud.log.
+Make a folder jungle, move cloud.log into it, then delete the folder.
+{{
+---------
+mkdir -p jungle
+mv cloud.log jungle/
+ls jungle
+rm -r jungle
+ls
+---------
+mkdir -p forest && mv cloud.log forest/ && ls forest && rm -r forest && ls
+}}
 
 
 ----------   VIEW CONTENT   ----------
@@ -64,6 +88,22 @@ chmod 755 a    ----    change permissions (read/write/eecute)
 chown user:user a    ----   changes the ownership of a file
 chgrp (group) a ---- change only group ownership
 
+cd ~/practice
+echo 'echo "Hello DevOps"' > parrot.sh
+ls -l parrot.sh
+./parrot.sh                               # Permission denied
+chmod 755 parrot.sh                       # owner all, others read and run
+ls -l parrot.sh
+./parrot.sh                               # now it runs
+chmod 600 parrot.sh                       # only owner can read and write
+ls -l parrot.sh
+sudo useradd lion                         # create a test user
+sudo groupadd jungleteam                  # create a test group
+sudo chown lion parrot.sh                 # change owner
+sudo chgrp jungleteam parrot.sh           # change group
+ls -l parrot.sh
+sudo chown ec2-user:ec2-user parrot.sh    # change both back
+
 
 ----------   PROCESS MANAGEMENT   ----------
 
@@ -78,6 +118,16 @@ systemctl start service-name  ----    starts the service in the background
 systemctl status service-name  ----   checks if the service is running or not
 systemctl stop service-name  ----    stops the service in the background
 
+ps -ef                 # all running processes
+top                    # live view, press q to quit
+free -h                # memory
+df -h                  # disk space
+nproc                  # number of CPUs
+sleep 500 &            # start a test process in the background
+ps -ef | grep sleep    # find its PID (second column)
+kill PID               # replace PID with that number
+ps -ef | grep sleep    # check that it has stopped
+
 
 ----------    NETWORKING    ----------
 
@@ -86,6 +136,51 @@ ip a     ----    shows your IP address
 ping a   ----    sends a tiny packet to a server to see if it's alive
 ss -tulpn ----   shows "socket statistics" it tells you which por is being used by which program
 curl server  --- a command line web browser, it fectes HTML or data from a URL
+
+ip a                                # your IP addresses
+ping -c 4 google.com                # is the server reachable? sends 4 packets
+curl -I http://localhost            # headers only; look for 200 OK
+curl -I https://google.com          # a redirect (301) is normal
+sudo ss -tulpn                      # all listening ports
+sudo ss -tulpn | grep :22           # SSH port
+wget -O page.html http://localhost  # download a page to a file
+cat page.html
+
+1. ip a
+Shows the server's network cards and IP addresses. lo is the server talking to itself (127.0.0.1, also called localhost). The other card, such as ens5, has your private IP, 172.31.37.152. The public IP is shown in the AWS Console, not here.
+Use: to find the server's address.
+
+2. ping -c 4 google.com
+Sends 4 small messages to Google and waits for replies. -c 4 means stop after 4. Look for 0% packet loss.
+Use: to check the internet connection. Some servers block ping, so no reply doesn't always mean a server is down.
+
+3. curl -I http://localhost
+Asks your own web server for a page but shows only the headers (information about the reply). 200 OK means it's working. nginx must be running.
+Use: to check that a website responds.
+
+4. curl -I https://google.com
+The same check on Google. 301 means "this page is at another address", here www.google.com.
+Use: to check whether you can reach an outside website.
+
+5. sudo ss -tulpn
+Lists the ports on which programs are waiting for connections. A port is like a door number on the server.
+
+t TCP, u UDP
+l only listening ports
+p program name
+n show numbers, not names
+
+6. sudo ss -tulpn | grep :22
+| passes the first command's output to grep, which keeps only lines containing :22. That's SSH, which you use to log in to the server.
+
+7. wget -O page.html http://localhost
+Downloads the web page and saves it as page.html. Here -O is a capital letter O and sets the file name.
+Use: to download files and installers.
+
+8. cat page.html
+Shows the saved file. You should see the HTML for "Welcome to nginx!".
+
+Remember: curl shows the reply on screen, while wget saves it to a file.
 
 
 
@@ -114,3 +209,36 @@ grep "error" logfile.tt    ---   search for error in logfile.tt
 grep -i "error" logfile.tt ---   case-insensitive search
 grep -o "S"    ---   print only matching tet
  
+
+
+
+sudo dnf install -y nginx          # install
+sudo systemctl status nginx        # inactive; press q if it doesn't return
+sudo systemctl start nginx         # start
+sudo systemctl status nginx        # active (running)
+curl http://localhost              # shows the web page's HTML
+sudo systemctl stop nginx          # stop
+curl http://localhost              # fails, nothing is listening
+sudo systemctl restart nginx       # stop and start again
+sudo systemctl enable nginx        # start automatically at boot
+sudo systemctl is-enabled nginx    # prints "enabled"
+sudo journalctl -u nginx -n 20     # last 20 log lines for nginx
+
+
+---------   EXAMPLES   ----------
+
+First create a sample log:
+------------------------------
+printf 'INFO app started\nERROR db failed\nwarning disk low\nerror timeout\n' > app.log
+
+Then run these one at a time:
+-----------------------------------------------
+cat app.log
+grep "error" app.log          # lines with lowercase error
+grep -i "error" app.log       # ignores capital or small letters
+grep -c -i "error" app.log    # counts matching lines
+grep -n -i "error" app.log    # shows line numbers
+grep -v "INFO" app.log        # lines without INFO
+awk '{print $1}' app.log      # first word of each line
+find . -name "*.log"          # finds log files in this folder
+history | tail -n 10          # your last 10 commands
