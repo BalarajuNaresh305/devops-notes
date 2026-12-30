@@ -1,0 +1,115 @@
+
+a and b are treated as files
+
+---------- 'Important directories' ----------
+
+
+/   ---- root directory is top most directory
+/etc   ---- contains all configuration files (docker, jenkins configs)
+/var   ---- it contains all variables information like logs, cache
+/var/log   ---- system logs (messages, secure, corn)
+/home    ---- contains all user information in home directory
+/usr   ---- installed applications and libraries
+/bin   ---- essential commands (cat, ls cp, mkdir)
+/sbin   ---- system/admin commands (systemctl, fdiak)
+/tmp   ---- temporary files
+/opt   ---- installed 3rd party applications
+/proc   ---- kernel runtime information like process id's
+/sys   ---- hardware & kernel relationship
+/mnt, /media    ---- mounted devices
+sudo   ---- giving root permissions
+
+
+----------   NAVIGATION   ----------
+
+
+ls -l    ----    shows files with detialed permissions and everything
+ls -al   ----    shows all hidden files (starting with .)
+ls -lt   ----    displays files that were created last in ascending order
+ls -ltr  ----    displays the files that were created in reverse order
+pwd      ----    print working directory, where you are working
+cd /path ----    change working directory to specified working directory
+mkdir    ----    creates a directoryor folder
+rmkdir   ----    removes the directory or folder
+
+
+----------   FILE OPERATIONS    ----------
+
+
+touch    ----    creates empty files
+cat      ----    dispays the file contents
+vi       ----    edits the file
+cp a b   ----    copy the data from a to b
+mv a b   ----    move file from a to b or rename it a to b
+rm a     ----    delete 'a' file
+rm -r    ----    deleting a file in recurrsively
+rm -rf   ----    forcefully deleting
+
+
+----------   VIEW CONTENT   ----------
+
+
+cat a    ----    create and add data to a file
+head a   ----    shows only the first 10 lines of a file
+tail a   ----    shows only the last 10 lines of a file
+tail -f /var/log/messages  ---   shows the last 10 lines of system logs
+
+
+----------   PERMISSIONS   ----------
+
+
+chmod 755 a    ----    change permissions (read/write/eecute)
+755 --> means owner ca do everything, but others can only read, and run it
+chown user:user a    ----   changes the ownership of a file
+chgrp (group) a ---- change only group ownership
+
+
+----------   PROCESS MANAGEMENT   ----------
+
+
+ps -ef   ----    a snapshot of every process runnning on the system right now
+top      ----    a live, moving list of processes ranked by how much CPU/RAM are using
+free -h  ----    shows memory usage
+df -h    ----    shows disk space
+nproc    ----    shows no.of CPU's
+kill -9  ----    force-stops a program using its process id PID
+systemctl start service-name  ----    starts the service in the background
+systemctl status service-name  ----   checks if the service is running or not
+systemctl stop service-name  ----    stops the service in the background
+
+
+----------    NETWORKING    ----------
+
+
+ip a     ----    shows your IP address
+ping a   ----    sends a tiny packet to a server to see if it's alive
+ss -tulpn ----   shows "socket statistics" it tells you which por is being used by which program
+curl server  --- a command line web browser, it fectes HTML or data from a URL
+
+
+
+----------      IMPORTANT LINU COMMANDS     ----------
+
+grep     ----     search tet pattern in file
+awk      ----     pattern scanning and tet processing
+man      ----     display manual/ help page for commands
+find     ----     search for files and directories
+wget     ----     download files from the internet
+curl     ----     send HTTP requests and interact with API's
+history  ----     shows previously eecuted  commands
+scp      ----     securely copy files between systems
+rsync    ----     synchronise files and directories
+tr       ----     translates or deletes characters
+netstat  ----     network statistics
+locate   ----     find files quickly using a databases
+stat     ----     displays detained information about a file
+tree     ----     displays directories as a tree
+
+
+----------      GREP COMMANDS    ----------
+
+
+grep "error" logfile.tt    ---   search for error in logfile.tt
+grep -i "error" logfile.tt ---   case-insensitive search
+grep -o "S"    ---   print only matching tet
+ 
