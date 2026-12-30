@@ -3,7 +3,8 @@ a and b are treated as files
 
 ---------- 'Important directories' ----------
 
-
+sudo  ----    root permissions
+yum   ----    yellowdog update modifier
 /   ---- root directory is top most directory
 /etc   ---- contains all configuration files (docker, jenkins configs)
 /var   ---- it contains all variables information like logs, cache
