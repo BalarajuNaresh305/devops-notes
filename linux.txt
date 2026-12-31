@@ -247,3 +247,16 @@ grep -v "INFO" app.log        # lines without INFO
 awk '{print $1}' app.log      # first word of each line
 find . -name "*.log"          # finds log files in this folder
 history | tail -n 10          # your last 10 commands
+
+
+---------- WHAT I PRACTISED ----------
+
+kill PID              -   asks the process with that ID to stop
+jobs, bg, fg          -   list jobs, resume in background, bring to front
+systemctl enable      -   starts the service automatically at boot
+journalctl -u nginx   -   shows logs of the nginx service
+ss -tulpn             -   shows listening ports and their programs
+grep -i               -   searches text, ignoring capital/small letters
+>  and  >>            -   > creates or overwrites a file, >> adds to the end
+&&  and  ||           -   && runs the 2nd command if the 1st succeeds,
+                          || runs the 2nd command if the 1st fails
