@@ -87,6 +87,11 @@ chmod 755 a    ----    change permissions (read/write/eecute)
 755 --> means owner ca do everything, but others can only read, and run it
 chown user:user a    ----   changes the ownership of a file
 chgrp (group) a ---- change only group ownership
+useradd username  ----  creates a user
+passwd username   ----  creates password
+userdel username  ----  deletes user
+su username       ---- switch user into anto another user
+
 
 cd ~/practice
 echo 'echo "Hello DevOps"' > parrot.sh
